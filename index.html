@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ГКУ СО "ЦРЦТ"</title>
+    
+    <!-- Подключение официального шрифта организации (PT Sans — используется на сайте cit.sakhalin.gov.ru) -->
+    <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- Дополнительные шрифты для вариантов -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* Сброс базовых отступов */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f5f7fa;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 40px 50px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+            border-top: 5px solid #005eb8; /* Синий — цвет бренда Сахалинской области */
+        }
+
+        /* === ОФИЦИАЛЬНЫЙ ШРИФТ (по умолчанию) === */
+        .official-font {
+            font-family: 'PT Sans', 'Arial', sans-serif;
+        }
+
+        /* Заголовок страницы */
+        .main-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: #003366;
+            text-align: center;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        .sub-title {
+            text-align: center;
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #e8edf4;
+            padding-bottom: 15px;
+        }
+
+        /* Секция с информацией об организации */
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px 30px;
+            margin-bottom: 30px;
+        }
+
+        .info-item {
+            display: flex;
+            flex-direction: column;
+            padding: 10px 0;
+            border-bottom: 1px solid #f0f2f5;
+        }
+
+        .info-item .label {
+            font-size: 13px;
+            font-weight: 700;
+            color: #005eb8;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            margin-bottom: 2px;
+        }
+
+        .info-item .value {
+            font-size: 16px;
+            color: #1a1a2e;
+            font-weight: 400;
+            line-height: 1.5;
+        }
+
+        /* Секция выбора шрифта */
+        .font-selector {
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 2px solid #e8edf4;
+        }
+
+        .font-selector p {
+            font-size: 14px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 12px;
+        }
+
+        .font-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .font-btn {
+            padding: 8px 18px;
+            border: 2px solid #d0d7e2;
+            border-radius: 25px;
+            background: #fff;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            color: #1a1a2e;
+        }
+
+        .font-btn:hover {
+            border-color: #005eb8;
+            background: #f0f6ff;
+        }
+
+        .font-btn.active {
+            border-color: #005eb8;
+            background: #005eb8;
+            color: #fff;
+        }
+
+        /* Пример текста для демонстрации шрифта */
+        .demo-text {
+            margin-top: 20px;
+            padding: 18px 22px;
+            background: #f8fafc;
+            border-radius: 10px;
+            border-left: 4px solid #005eb8;
+            font-size: 16px;
+            line-height: 1.7;
+            color: #1a1a2e;
+        }
+
+        .demo-text strong {
+            font-weight: 700;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 700px) {
+            .container {
+                padding: 25px 20px;
+            }
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+            .main-title {
+                font-size: 22px;
+            }
+        }
+
+        /* === 5 ВАРИАНТОВ ШРИФТОВ === */
+        /* Каждый класс применяется к контейнеру */
+        .font-roboto { font-family: 'Roboto', 'Arial', sans-serif; }
+        .font-opensans { font-family: 'Open Sans', 'Arial', sans-serif; }
+        .font-montserrat { font-family: 'Montserrat', 'Arial', sans-serif; }
+        .font-lora { font-family: 'Lora', 'Georgia', serif; }
+        .font-comfortaa { font-family: 'Comfortaa', 'Arial', sans-serif; }
+        /* Официальный — по умолчанию */
+        .font-official { font-family: 'PT Sans', 'Arial', sans-serif; }
+    </style>
+</head>
+<body>
+
+    <div class="container official-font" id="mainContainer">
+        
+        <!-- ЗАГОЛОВОК -->
+        <h1 class="main-title">ГОСУДАРСТВЕННОЕ КАЗЕННОЕ УЧРЕЖДЕНИЕ САХАЛИНСКОЙ ОБЛАСТИ<br>«ЦЕНТР РЕГИОНАЛЬНОЙ ЦИФРОВОЙ ТРАНСФОРМАЦИИ»</h1>
+        <p class="sub-title">ГКУ СО «ЦРЦТ» — крупнейшая IT-компания Сахалинской области</p>
+
+        <!-- ИНФОРМАЦИЯ ОБ ОРГАНИЗАЦИИ -->
+        <div class="info-grid">
+            <div class="info-item">
+                <span class="label">Полное наименование</span>
+                <span class="value">Государственное казенное учреждение Сахалинской области «Центр региональной цифровой трансформации»</span>
+            </div>
+            <div class="info-item">
+                <span class="label">Сокращённое наименование</span>
+                <span class="value">ГКУ СО «ЦРЦТ»</span>
+            </div>
+            <div class="info-item">
+                <span class="label">Организационно-правовая форма</span>
+                <span class="value">Государственное казенное учреждение субъекта РФ</span>
+            </div>
+            <div class="info-item">
+                <span class="label">Учредитель</span>
+                <span class="value">Министерство цифрового и технологического развития Сахалинской области</span>
+            </div>
+            <div class="info-item">
+                <span class="label">Основные виды деятельности</span>
+                <span class="value">ИТ-услуги, разработка ПО, обеспечение электронного правительства, информационная безопасность, защита конфиденциальной информации</span>
+            </div>
+            <div class="info-item">
+                <span class="label">Штатная численность</span>
+                <span class="value">150+ специалистов</span>
+            </div>
+            <div class="info-item">
+                <span class="label">Адрес</span>
+                <span class="value">693020, Сахалинская область, г. Южно-Сахалинск, ул. Комсомольская, д. 125</span>
+            </div>
+            <div class="info-item">
+                <span class="label">Руководитель</span>
+                <span class="value">Брюханов Анатолий Андреевич (и.о.)</span>
+            </div>
+        </div>
+
+        <!-- ВЫБОР ШРИФТА -->
+        <div class="font-selector">
+            <p>🎨 Выберите шрифт для отображения страницы:</p>
+            <div class="font-buttons">
+                <button class="font-btn active" data-font="official">Официальный (PT Sans)</button>
+                <button class="font-btn" data-font="roboto">Roboto</button>
+                <button class="font-btn" data-font="opensans">Open Sans</button>
+                <button class="font-btn" data-font="montserrat">Montserrat</button>
+                <button class="font-btn" data-font="lora">Lora</button>
+                <button class="font-btn" data-font="comfortaa">Comfortaa</button>
+            </div>
+        </div>
+
+        <!-- ДЕМОНСТРАЦИОННЫЙ ТЕКСТ ДЛЯ СРАВНЕНИЯ ШРИФТОВ -->
+        <div class="demo-text" id="demoText">
+            <strong>Пример текста:</strong> ЦРЦТ обеспечивает работу СМЭВ, Реестра госуслуг, ГИС ГМП, ЕСЭД, ситуационного центра губернатора и комплекса «Безопасный город». Внедрены проектный офис, KPI и таск-трекер «Кайтен».
+        </div>
+
+    </div>
+
+    <script>
+        // JavaScript для переключения шрифтов
+        const container = document.getElementById('mainContainer');
+        const demoText = document.getElementById('demoText');
+        const buttons = document.querySelectorAll('.font-btn');
+
+        // Словарь соответствия кнопок и CSS-классов
+        const fontClasses = {
+            official: 'font-official',
+            roboto: 'font-roboto',
+            opensans: 'font-opensans',
+            montserrat: 'font-montserrat',
+            lora: 'font-lora',
+            comfortaa: 'font-comfortaa'
+        };
+
+        // Функция применения шрифта
+        function applyFont(fontKey) {
+            // Удаляем все классы шрифтов
+            const allFontClasses = Object.values(fontClasses);
+            allFontClasses.forEach(cls => {
+                container.classList.remove(cls);
+            });
+
+            // Добавляем выбранный
+            if (fontKey in fontClasses) {
+                container.classList.add(fontClasses[fontKey]);
+            }
+
+            // Обновляем активную кнопку
+            buttons.forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.dataset.font === fontKey) {
+                    btn.classList.add('active');
+                }
+            });
+        }
+
+        // Назначаем обработчики на кнопки
+        buttons.forEach(btn => {
+            btn.addEventListener('click', function() {
+                const fontKey = this.dataset.font;
+                applyFont(fontKey);
+            });
+        });
+
+        // По умолчанию — официальный шрифт
+        applyFont('official');
+    </script>
+
+</body>
+</html>
